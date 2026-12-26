@@ -46,7 +46,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src={`${process.env.PUBLIC_URL}/logo.png`} alt="Logo" style={{ width: "50px" }} />
+      <img src={`${process.env.PUBLIC_URL}/logo.svg`} alt="TradeKite" style={{ width: "44px" }} />
       <div className="menus">
         <ul>
           {menuItems.map((item) => (

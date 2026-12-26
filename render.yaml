@@ -1,7 +1,7 @@
 # One free web service runs the landing site, the dashboard and the API
 services:
   - type: web
-    name: zerodha-clone
+    name: tradekite
     runtime: node
     plan: free
     region: singapore

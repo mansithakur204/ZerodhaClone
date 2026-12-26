@@ -2,54 +2,33 @@ import React from "react";
 import Hero from "./Hero";
 import LeftSection from "./LeftSection";
 import RightSection from "./RightSection";
-import Universe from "./Universe";
-import ExternalLink from "../ExternalLink";
-import links from "../../links";
+import TechStack from "./TechStack";
 
 function ProductPage() {
   return (
     <>
       <Hero />
       <LeftSection
-        imageURL="/media/images/kite.png"
-        productName="Kite"
-        productDescription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."
-        tryDemo={links.kiteDemo}
-        learnMore={links.kite}
-        googlePlay={links.kitePlay}
-        appStore={links.kiteAppStore}
+        imageURL="/media/images/dashboard.png"
+        productName="Dashboard"
+        productDescription="See your balance, holdings and watchlist in one place. Prices and profit and loss update every 3 seconds."
       />
       <RightSection
-        imageURL="/media/images/console.png"
-        productName="Console"
-        productDescription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations."
-        learnMore={links.console}
+        imageURL="/media/images/order.png"
+        productName="Orders"
+        productDescription="Place market or limit orders for delivery or intraday. A limit order waits until its price is reached, and you can cancel it before that."
       />
-
       <LeftSection
-        imageURL="/media/images/coin.png"
-        productName="Coin"
-        productDescription="Buy direct mutual funds online, commission-free, delivered directly to your Demat account. Enjoy the investment experience on your Android and iOS devices."
-        learnMore={links.coin}
-        googlePlay={links.coinPlay}
-        appStore={links.coinAppStore}
+        imageURL="/media/images/holdings.png"
+        productName="Portfolio"
+        productDescription="Track the average cost, current value and day change of every stock you own, with a chart of the whole portfolio."
       />
       <RightSection
-        imageURL="/media/images/kiteconnect.png"
-        productName="Kite Connect API"
-        productDescription="Build powerful trading platforms and experiences with our super simple HTTP/JSON APIs. If you are a startup, build your investment app and showcase it to our clientbase."
-        learnMore={links.kiteConnect}
+        imageURL="/media/images/chart.png"
+        productName="Price charts"
+        productDescription="Open a live chart for any stock in your watchlist to see how its price moved in the last few minutes."
       />
-
-      <LeftSection
-        imageURL="/media/images/varsity.png"
-        productName="Varsity mobile"
-        productDescription="An easy to grasp, collection of stock market lessons with in-depth coverage and illustrations. Content is broken down into bite-size cards to help you learn on the go."
-        learnMore={links.varsity}
-        googlePlay={links.varsityPlay}
-      />
-      <p className="text-center mt-5 mb-5">Want to know more about our technology stack? Check out the <ExternalLink href={links.techBlog}>Zerodha.tech</ExternalLink> blog.</p>
-      <Universe />
+      <TechStack />
     </>
   );
 }

@@ -95,3 +95,9 @@ footer a {
     padding: 1rem !important;
   }
 }
+
+.screenshot {
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}

@@ -1,5 +1,5 @@
 import React from 'react'
-import Brokerage from './Brokerage';
+import GoodToKnow from './GoodToKnow';
 import Hero from './Hero';
 import OpenAccount from "../OpenAccount"
 
@@ -8,7 +8,7 @@ function PricingPage() {
     <>
     <Hero/>
     <OpenAccount/>
-    <Brokerage/>
+    <GoodToKnow/>
     
     </>
    );

@@ -1,12 +1,12 @@
 import React from "react";
 import Hero from "./Hero";
-import Team from "./Team";
+import Project from "./Project";
 
 function AboutPage() {
   return (
     <>
       <Hero />
-      <Team />
+      <Project />
     </>
   );
 }

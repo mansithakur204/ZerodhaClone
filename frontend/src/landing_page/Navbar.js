@@ -11,7 +11,7 @@ function Navbar() {
         <Link className="navbar-brand" to="/">
           <img
             src="/media/images/logo.svg"
-            alt="logo"
+            alt="TradeKite"
             style={{ width: "180px" }}
           />
         </Link>

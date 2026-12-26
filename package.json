@@ -1,5 +1,5 @@
 {
-  "name": "zerodha-clone",
+  "name": "tradekite",
   "private": true,
   "scripts": {
     "build:frontend": "npm ci --prefix frontend && npm run build --prefix frontend",

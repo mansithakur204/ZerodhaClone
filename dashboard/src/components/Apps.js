@@ -1,9 +1,10 @@
 import React from "react";
 
+// Useful sites for learning more; none of them are part of TradeKite
 const apps = [
-  { name: "Console", about: "Reports and account insights", url: "https://console.zerodha.com" },
-  { name: "Coin", about: "Direct mutual funds", url: "https://coin.zerodha.com" },
-  { name: "Varsity", about: "Free stock market lessons", url: "https://zerodha.com/varsity/" },
+  { name: "Console", about: "Zerodha account reports", url: "https://console.zerodha.com" },
+  { name: "Coin", about: "Mutual funds by Zerodha", url: "https://coin.zerodha.com" },
+  { name: "Varsity", about: "Free lessons by Zerodha", url: "https://zerodha.com/varsity/" },
   { name: "TradingQ&A", about: "Trading community", url: "https://tradingqna.com" },
   { name: "Smallcase", about: "Thematic investing", url: "https://smallcase.com" },
   { name: "Sensibull", about: "Options trading", url: "https://sensibull.com" },
@@ -12,7 +13,7 @@ const apps = [
 const Apps = () => {
   return (
     <>
-      <h3 className="title">Apps</h3>
+      <h3 className="title">Useful apps</h3>
       <div className="apps-grid">
         {apps.map((app) => (
           <a

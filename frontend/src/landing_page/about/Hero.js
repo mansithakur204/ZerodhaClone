@@ -1,60 +1,36 @@
 import React from "react";
-import ExternalLink from "../ExternalLink";
-import links from "../../links";
 
 function Hero() {
   return (
     <div className="container">
       <div className="row p-5 mt-5 mb-5">
         <h1 className="fs-2 text-center">
-          We pioneered the discount broking model in India <br /> Now, we are
-          breaking ground with our technology.
+          A safe place to learn how trading works, <br /> without risking real money.
         </h1>
       </div>
 
       <div
-        className="row p-5 mt-5 border-top text-muted "
+        className="row p-5 mt-5 border-top text-muted"
         style={{ lineHeight: "1.8", fontSize: "1.1em" }}
       >
         <div className="col-12 col-md-6 p-5">
           <p>
-            {" "}
-            We kick-started operations on the 15th of August, 2010 with the goal
-            of breaking all barriers that traders and investors face in India in
-            terms of cost, support, and technology. We named the company
-            Zerodha, a combination of Zero and "Rodha", the Sanskrit word for
-            barrier.
+            TradeKite is a student project. It copies the way a stock trading app works: you place
+            an order, it fills at the current price, and your portfolio changes.
           </p>
-
           <p>
-            {" "}
-            Today, our disruptive pricing models and in-house technology have
-            made us the biggest stock broker in India.{" "}
-          </p>
-
-          <p>
-            {" "}
-            Over 1+ Crore clients place millions of orders every day through our
-            powerful ecosystem of investment platforms, contributing over 15% of
-            all Indian retail trading volumes.
+            The prices are simulated and the money is not real, so nothing here is investment
+            advice.
           </p>
         </div>
         <div className="col-12 col-md-6 p-5">
           <p>
-            In addition, we run a number of popular open online educational and
-            community initiatives to empower retail traders and investors.
+            The design is inspired by Zerodha, one of the best known trading platforms in India.
+            TradeKite is not connected to Zerodha in any way.
           </p>
           <p>
-            <ExternalLink href={links.rainmatter} style={{ textDecoration: "none" }}>
-              Rainmatter
-            </ExternalLink>
-            , our fintech fund and incubator, has invested in several fintech
-            startups with the goal of growing the Indian capital markets.
-          </p>
-          <p>
-            And yet, we are always up to something new every day. Catch up on
-            the latest updates on our blog or see what the media is saying about
-            us.
+            It is built from scratch with React, Express and MongoDB, including login, order
+            matching and live prices.
           </p>
         </div>
       </div>

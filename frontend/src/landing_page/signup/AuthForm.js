@@ -32,8 +32,8 @@ function AuthForm({ isSignup }) {
           : "Welcome back! Log in to open your dashboard."}
       </p>
       <div className="alert alert-warning py-2" style={{ fontSize: "14px" }}>
-        This is a student project, not the real Zerodha. Please don't use your real Zerodha
-        password here.
+        This is a student project with demo money. Please don't use a password that you use
+        anywhere else.
       </div>
 
       <form onSubmit={handleSubmit}>

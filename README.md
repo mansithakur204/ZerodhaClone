@@ -1,6 +1,7 @@
-# Zerodha Clone
+# TradeKite
 
-A full stack trading app inspired by Zerodha, built with React, Express and MongoDB for learning.
+A full stack practice trading app, built with React, Express and MongoDB for learning.
+The design is inspired by Zerodha.
 It uses **simulated prices and demo money**. It is not affiliated with Zerodha.
 
 ## Features

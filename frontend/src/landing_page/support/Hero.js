@@ -3,10 +3,10 @@ import ExternalLink from "../ExternalLink";
 import links from "../../links";
 
 const quickTopics = [
-  ["Track account opening", "Online Account Opening"],
-  ["Track segment activation", "Account Modification and Segment Addition"],
-  ["Intraday margins", "Margin/leverage, Product and Order types"],
-  ["Kite user manual", "Kite Web and Mobile"],
+  ["Opening an account", "Opening an account"],
+  ["Rejected orders", "Rejected orders"],
+  ["Delivery and intraday", "Delivery and intraday"],
+  ["Report a bug", "Report a bug"],
 ];
 
 function Hero({ search, onSearch, onTopic, onTrack }) {
@@ -25,7 +25,7 @@ function Hero({ search, onSearch, onTopic, onTrack }) {
           <input
             type="search"
             aria-label="Search help topics"
-            placeholder="Eg. funds, IPO, kite, login..."
+            placeholder="Eg. funds, orders, login..."
             value={search}
             onChange={(e) => onSearch(e.target.value)}
           />
@@ -42,10 +42,10 @@ function Hero({ search, onSearch, onTopic, onTrack }) {
           <h1 className="fs-3">Featured</h1>
           <ol>
             <li>
-              <ExternalLink href={links.supportPortal}>Zerodha support articles</ExternalLink>
+              <ExternalLink href={links.varsity}>Stock market lessons (Zerodha Varsity)</ExternalLink>
             </li>
             <li>
-              <ExternalLink href={links.charges}>List of charges</ExternalLink>
+              <ExternalLink href={links.tradingQna}>Trading questions and answers</ExternalLink>
             </li>
           </ol>
         </div>

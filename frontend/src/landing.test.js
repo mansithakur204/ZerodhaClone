@@ -51,10 +51,10 @@ test("signup sends the form and shows server errors", async () => {
 test("support search filters topics and a ticket can be created", async () => {
   request.mockResolvedValue({});
   show(<SupportPage />);
-  userEvent.type(screen.getByLabelText("Search help topics"), "ledger");
-  expect(screen.queryByText("eMandates")).not.toBeInTheDocument();
-  userEvent.click(screen.getByRole("button", { name: "Ledger" }));
-  userEvent.type(screen.getByLabelText("Describe your issue"), "My ledger is not loading");
+  userEvent.type(screen.getByLabelText("Search help topics"), "profit");
+  expect(screen.queryByText("Charts")).not.toBeInTheDocument();
+  userEvent.click(screen.getByRole("button", { name: "Profit and loss" }));
+  userEvent.type(screen.getByLabelText("Describe your issue"), "My profit looks wrong");
   userEvent.click(screen.getByRole("button", { name: "Create ticket" }));
   expect(await screen.findByRole("status")).toHaveTextContent("Ticket created");
 });
