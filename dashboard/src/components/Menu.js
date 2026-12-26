@@ -31,7 +31,7 @@ const Menu = () => {
   const handleLogout = async () => {
     try {
       await api.post("/logout");
-      window.location.href = LANDING_URL;
+      window.location.href = `${LANDING_URL}/`;
     } catch (err) {
       showToast(errorMessage(err), true);
     }
@@ -46,7 +46,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src="/logo.png" alt="Logo" style={{ width: "50px" }} />
+      <img src={`${process.env.PUBLIC_URL}/logo.png`} alt="Logo" style={{ width: "50px" }} />
       <div className="menus">
         <ul>
           {menuItems.map((item) => (

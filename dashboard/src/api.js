@@ -1,9 +1,9 @@
 import axios from "axios";
 
-export const LANDING_URL = process.env.REACT_APP_LANDING_URL || "http://localhost:3000";
+export const LANDING_URL = process.env.REACT_APP_LANDING_URL ?? "http://localhost:3000";
 
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || "http://localhost:3002",
+  baseURL: process.env.REACT_APP_API_URL || "http://localhost:3002/api",
   withCredentials: true, // send the login cookie
 });
 

@@ -1,0 +1,17 @@
+# One free web service runs the landing site, the dashboard and the API
+services:
+  - type: web
+    name: zerodha-clone
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/stocks
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URL
+        sync: false # typed in the Render dashboard, never saved in git

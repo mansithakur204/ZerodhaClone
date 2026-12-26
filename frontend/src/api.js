@@ -1,4 +1,4 @@
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3002";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3002/api";
 export const DASHBOARD_URL = process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
 
 // Small fetch helper: sends the login cookie and throws a readable error

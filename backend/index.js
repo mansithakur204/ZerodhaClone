@@ -1,4 +1,5 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -18,28 +19,47 @@ const clientUrls = (
 ).split(",");
 
 const app = express();
+const api = express.Router();
+
+// Render puts one proxy in front of the app; needed to see the real client IP
+if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
 
 app.use(cors({ origin: clientUrls, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
+app.use("/api", api);
 
 // Public
-app.use(authRoutes);
-app.get("/stocks", (req, res) => {
+api.use(authRoutes);
+api.get("/stocks", (req, res) => {
   res.json({ stocks: getQuotes(), indices: getIndices() });
 });
-app.get("/stocks/:name/history", (req, res) => {
+api.get("/stocks/:name/history", (req, res) => {
   const history = getHistory(req.params.name);
   if (!history) return res.status(404).json({ message: "Unknown stock" });
   res.json(history);
 });
 
 // Everything below needs a logged in user
-app.use(requireAuth);
-app.use(tradingRoutes);
-app.use(accountRoutes);
+api.use(requireAuth);
+api.use(tradingRoutes);
+api.use(accountRoutes);
+api.use((req, res) => res.status(404).json({ message: "Not found" }));
 
-app.use((req, res) => res.status(404).json({ message: "Not found" }));
+// In production this server also serves the two React apps
+if (process.env.NODE_ENV === "production") {
+  const serveApp = (url, folder) => {
+    const build = path.join(__dirname, "..", folder, "build");
+    app.use(url, express.static(build));
+    // React Router handles the page, so any other path gets index.html
+    app.use(url, (req, res, next) => {
+      if (req.method !== "GET") return next();
+      res.sendFile("index.html", { root: build });
+    });
+  };
+  serveApp("/dashboard", "dashboard");
+  serveApp("/", "frontend");
+}
 
 app.use((err, req, res, next) => {
   const status = err.status || 500;

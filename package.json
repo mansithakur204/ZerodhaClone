@@ -1,0 +1,13 @@
+{
+  "name": "zerodha-clone",
+  "private": true,
+  "scripts": {
+    "build:frontend": "npm ci --prefix frontend && npm run build --prefix frontend",
+    "build:dashboard": "npm ci --prefix dashboard && npm run build --prefix dashboard",
+    "build": "npm ci --prefix backend && npm run build:frontend && npm run build:dashboard",
+    "start": "node backend/index.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

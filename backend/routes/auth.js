@@ -1,5 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
+const { rateLimit } = require("express-rate-limit");
 const { UserModel } = require("../model/UserModel");
 const { HoldingsModel } = require("../model/HoldingsModel");
 const { sendToken, clearToken, requireAuth } = require("../middleware/auth");
@@ -7,10 +8,17 @@ const { starterHoldings, defaultWatchlist } = require("../data/stocks");
 
 const router = express.Router();
 
+// Slows down password guessing and fake signups
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  message: { message: "Too many attempts. Please try again in 15 minutes." },
+});
+
 const text = (value) => (typeof value === "string" ? value.trim() : "");
 const publicUser = (user) => ({ name: user.name, email: user.email });
 
-router.post("/signup", async (req, res) => {
+router.post("/signup", authLimiter, async (req, res) => {
   const name = text(req.body?.name);
   const email = text(req.body?.email).toLowerCase();
   const password = typeof req.body?.password === "string" ? req.body.password : "";
@@ -48,7 +56,7 @@ router.post("/signup", async (req, res) => {
   res.status(201).json(publicUser(user));
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", authLimiter, async (req, res) => {
   const email = text(req.body?.email).toLowerCase();
   const password = typeof req.body?.password === "string" ? req.body.password : "";
 

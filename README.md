@@ -30,8 +30,14 @@ It uses **simulated prices and demo money**. It is not affiliated with Zerodha.
 
 Tests: run `npm test` in `frontend` or `dashboard`.
 
+## Deploy on Render
+
+`render.yaml` runs everything as one web service: the landing site on `/`, the dashboard on
+`/dashboard` and the API on `/api`. In Render choose **New > Blueprint**, pick this repo and
+enter `MONGO_URL`. MongoDB Atlas must allow connections from Render under **Network Access**.
+
 ## Known limits
 
 - Prices are random, not real market data, and restart when the server restarts.
 - No short selling, leverage or automatic intraday square-off.
-- The login cookie needs the sites and API on the same domain (subdomains are fine) and HTTPS in production.
+- The free Render plan sleeps when idle, so the first visit can take about a minute.
