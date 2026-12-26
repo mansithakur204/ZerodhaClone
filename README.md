@@ -1,0 +1,37 @@
+# Zerodha Clone
+
+A full stack trading app inspired by Zerodha, built with React, Express and MongoDB for learning.
+It uses **simulated prices and demo money**. It is not affiliated with Zerodha.
+
+## Features
+
+- Sign up, log in and log out (bcrypt password hashes, JWT in an httpOnly cookie)
+- Buy and sell with market or limit orders; delivery (CNC) and intraday (MIS)
+- Limit orders wait until the price is reached, and can be cancelled
+- Holdings, positions, funds and P&L update with prices that move every 3 seconds
+- Watchlist with search, add, remove and a live price chart
+- Add and withdraw demo funds
+- Landing site with a support page to create and track tickets
+
+## Project structure
+
+| Folder      | What it is                | Port |
+| ----------- | ------------------------- | ---- |
+| `frontend`  | Landing site, login/signup | 3000 |
+| `dashboard` | Trading dashboard          | 3001 |
+| `backend`   | Express API and MongoDB    | 3002 |
+
+## Run locally
+
+1. In `backend`, copy `.env.example` to `.env` and fill in `MONGO_URL` and `JWT_SECRET`.
+2. Run `npm install` in all three folders.
+3. Run `npm start` in each folder, in three terminals.
+4. Open http://localhost:3000 and sign up.
+
+Tests: run `npm test` in `frontend` or `dashboard`.
+
+## Known limits
+
+- Prices are random, not real market data, and restart when the server restarts.
+- No short selling, leverage or automatic intraday square-off.
+- The login cookie needs the sites and API on the same domain (subdomains are fine) and HTTPS in production.

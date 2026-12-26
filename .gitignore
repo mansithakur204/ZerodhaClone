@@ -1,0 +1,11 @@
+node_modules/
+build/
+.git-old/
+
+# secrets: only the example files are shared
+.env
+.env.local
+.env.*.local
+
+*.log
+.DS_Store
