@@ -4,6 +4,8 @@ A full stack practice trading app, built with React, Express and MongoDB for lea
 The design is inspired by Zerodha.
 It uses **simulated prices and demo money**. It is not affiliated with Zerodha.
 
+**Live demo:** https://tradekite-2z1e.onrender.com (the first visit can take about a minute while the free server wakes up)
+
 ## Features
 
 - Sign up, log in and log out (bcrypt password hashes, JWT in an httpOnly cookie)
